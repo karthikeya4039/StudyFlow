@@ -1,0 +1,91 @@
+[
+  {
+    "question": "What is the primary advantage of quantum computing over classical computers?",
+    "options": [
+      "Faster execution speed",
+      "Increased memory capacity",
+      "Ability to solve complex problems",
+      "Improved energy efficiency"
+    ],
+    "answer": "Ability to solve complex problems"
+  },
+  {
+    "question": "What is the term for a quantum computer's ability to exist in multiple states simultaneously?",
+    "options": [
+      "Superposition",
+      "Entanglement",
+      "Quantum teleportation",
+      "Quantum encryption"
+    ],
+    "answer": "Superposition"
+  },
+  {
+    "question": "Which of the following is a type of quantum algorithm?",
+    "options": [
+      "Shor's algorithm",
+      "Grover's algorithm",
+      "Linear algebra",
+      "Numerical analysis"
+    ],
+    "answer": "Shor's algorithm"
+  },
+  {
+    "question": "What is the term for the process of using quantum computers to simulate complex systems?",
+    "options": [
+      "Quantum simulation",
+      "Quantum modeling",
+      "Classical emulation",
+      "Quantum optimization"
+    ],
+    "answer": "Quantum simulation"
+  },
+  {
+    "question": "Which of the following is a characteristic of entangled particles?",
+    "options": [
+      "They can be separated by large distances",
+      "They are always in the same state",
+      "Their properties are correlated",
+      "They can exist independently"
+    ],
+    "answer": "Their properties are correlated"
+  },
+  {
+    "question": "What is the term for a quantum computer's ability to process multiple bits simultaneously?",
+    "options": [
+      "Quantum parallelism",
+      "Superposition",
+      "Entanglement",
+      "Quantum teleportation"
+    ],
+    "answer": "Quantum parallelism"
+  },
+  {
+    "question": "Which of the following is a potential application of quantum computing?",
+    "options": [
+      "Cryptography and secure communication",
+      "Optimization problems",
+      "Machine learning and artificial intelligence",
+      "Scientific simulations"
+    ],
+    "answer": "All of the above"
+  },
+  {
+    "question": "What is the term for a type of quantum error that occurs when a qubit's state becomes disordered?",
+    "options": [
+      "Quantum noise",
+      "Error correction",
+      "Quantum interference",
+      "Decoherence"
+    ],
+    "answer": "Decoherence"
+  },
+  {
+    "question": "Which of the following is a benefit of using quantum computers for certain types of calculations?",
+    "options": [
+      "Faster execution speed",
+      "Increased memory capacity",
+      "Improved energy efficiency",
+      "Exponential scalability"
+    ],
+    "answer": "Exponential scalability"
+  }

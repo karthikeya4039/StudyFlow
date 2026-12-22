@@ -1,0 +1,42 @@
+[
+  {
+    "question": "What is the most common programming language used in Python?",
+    "options": [
+      "Java",
+      "Python",
+      "C++",
+      "JavaScript"
+    ],
+    "answer": "Python"
+  },
+  {
+    "question": "What does the `print()` function do in Python?",
+    "options": [
+      "Returns the input value",
+      "Prints the output to the screen",
+      "Asks for user input",
+      "Stores data in a variable"
+    ],
+    "answer": "Prints the output to the screen"
+  },
+  {
+    "question": "What is the `len()` function used for in Python?",
+    "options": [
+      "Returns the length of a string",
+      "Returns the value of a variable",
+      "Returns the number of items in a list",
+      "Returns the size of an array"
+    ],
+    "answer": "Returns the number of items in a list"
+  },
+  {
+    "question": "What is the `range()` function used for in Python?",
+    "options": [
+      "Generates a sequence of numbers",
+      "Creates a new string",
+      "Asks for user input",
+      "Stores data in a variable"
+    ],
+    "answer": "Generates a sequence of numbers"
+  }
+]

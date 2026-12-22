@@ -1,0 +1,212 @@
+[
+  {
+    "question": "What is DBMS?",
+    "options": [
+      "Database Management System",
+      "Data Analysis Tool",
+      "Database Security System",
+      "Database Application"
+    ],
+    "answer": "Database Management System"
+  },
+  {
+    "question": "Which of the following is a feature of relational databases?",
+    "options": [
+      "Hierarchical data storage",
+      "Networked data storage",
+      "Tabular data storage",
+      "XML data storage"
+    ],
+    "answer": "Tabular data storage"
+  },
+  {
+    "question": "What does ' normalization' refer to in the context of databases?",
+    "options": [
+      "The process of adding more data to a database",
+      "The process of combining multiple tables into one",
+      "The process of organizing data into rows and columns",
+      "The process of sorting data by name"
+    ],
+    "answer": "The process of organizing data into rows and columns"
+  },
+  {
+    "question": "What is the purpose of an 'index' in a database?",
+    "options": [
+      "To store large amounts of data",
+      "To improve query performance",
+      "To increase storage capacity",
+      "To reduce data processing time"
+    ],
+    "answer": "To improve query performance"
+  },
+  {
+    "question": "Which type of database is known for its ability to handle high concurrency?",
+    "options": [
+      "Relational",
+      "Object-oriented",
+      "Graph-based",
+      "NoSQL"
+    ],
+    "answer": "NoSQL"
+  },
+  {
+    "question": "What does 'ACID' stand for in the context of database transactions?",
+    "options": [
+      "Atomicity, Consistency, Isolation, Durability",
+      "Availability, Consistency, Integrity, Data",
+      "Authentication, Confidentiality, Integrity, Decency",
+      "Authorization, Certification, Identity, Dexterity"
+    ],
+    "answer": "Atomicity, Consistency, Isolation, Durability"
+  },
+  {
+    "question": "Which of the following is a characteristic of an 'entity-relationship' model?",
+    "options": [
+      "A hierarchical structure",
+      "A networked structure",
+      "A tabular structure",
+      "A XML-based structure"
+    ],
+    "answer": "A tabular structure"
+  },
+  {
+    "question": "What is the primary purpose of a 'view' in a database?",
+    "options": [
+      "To store large amounts of data",
+      "To improve query performance",
+      "To increase storage capacity",
+      "To provide a virtual representation of data"
+    ],
+    "answer": "To provide a virtual representation of data"
+  },
+  {
+    "question": "Which type of database is suitable for handling large amounts of semi-structured data?",
+    "options": [
+      "Relational",
+      "Object-oriented",
+      "Graph-based",
+      "Document-oriented"
+    ],
+    "answer": "Document-oriented"
+  },
+  {
+    "question": "What does ' indexing' mean in the context of database performance?",
+    "options": [
+      "The process of storing data in a single file",
+      "The process of improving query speed by creating a list of indexes",
+      "The process of increasing storage capacity",
+      "The process of reducing data processing time"
+    ],
+    "answer": "The process of improving query speed by creating a list of indexes"
+  },
+  {
+    "question": "Which of the following is a characteristic of an 'object-oriented' database?",
+    "options": [
+      "A hierarchical structure",
+      "A networked structure",
+      "An object-based structure",
+      "A XML-based structure"
+    ],
+    "answer": "An object-based structure"
+  },
+  {
+    "question": "What is the primary purpose of a 'database schema'?",
+    "options": [
+      "To store large amounts of data",
+      "To improve query performance",
+      "To increase storage capacity",
+      "To define the organization and structure of the database"
+    ],
+    "answer": "To define the organization and structure of the database"
+  },
+  {
+    "question": "Which type of database is known for its ability to handle high levels of concurrency?",
+    "options": [
+      "Relational",
+      "Object-oriented",
+      "Graph-based",
+      "NoSQL"
+    ],
+    "answer": "NoSQL"
+  },
+  {
+    "question": "What does 'normalization' refer to in the context of database design?",
+    "options": [
+      "The process of adding more data to a database",
+      "The process of combining multiple tables into one",
+      "The process of organizing data into rows and columns",
+      "The process of sorting data by name"
+    ],
+    "answer": "The process of organizing data into rows and columns"
+  },
+  {
+    "question": "Which of the following is a benefit of using a 'database cluster'?",
+    "options": [
+      "Improved query performance",
+      "Increased storage capacity",
+      "Reduced data processing time",
+      "All of the above"
+    ],
+    "answer": "All of the above"
+  },
+  {
+    "question": "What does 'sql' stand for in the context of database management systems?",
+    "options": [
+      "Structured Query Language",
+      "Self-Querying Language",
+      "Static Query Language",
+      "Semantic Query Language"
+    ],
+    "answer": "Structured Query Language"
+  },
+  {
+    "question": "Which type of database is known for its ability to handle large amounts of unstructured data?",
+    "options": [
+      "Relational",
+      "Object-oriented",
+      "Graph-based",
+      "Document-oriented"
+    ],
+    "answer": "Document-oriented"
+  },
+  {
+    "question": "What does 'transaction' refer to in the context of database management systems?",
+    "options": [
+      "A single unit of work performed on a database",
+      "A group of related transactions",
+      "A database query",
+      "A database update"
+    ],
+    "answer": "A single unit of work performed on a database"
+  },
+  {
+    "question": "Which of the following is a characteristic of an 'entity' in an entity-relationship model?",
+    "options": [
+      "A person or thing",
+      "An organization or group",
+      "A location or place",
+      "A concept or idea"
+    ],
+    "answer": "A person or thing"
+  },
+  {
+    "question": "What does 'referential integrity' refer to in the context of database design?",
+    "options": [
+      "The process of ensuring data consistency",
+      "The process of improving query performance",
+      "The process of increasing storage capacity",
+      "The process of maintaining data accuracy"
+    ],
+    "answer": "The process of maintaining data accuracy"
+  },
+  {
+    "question": "Which type of database is known for its ability to handle large amounts of data in a distributed manner?",
+    "options": [
+      "Relational",
+      "Object-oriented",
+      "Graph-based",
+      "NoSQL"
+    ],
+    "answer": "NoSQL"
+  }
+]
