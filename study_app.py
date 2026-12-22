@@ -3,7 +3,6 @@ import json
 import logging
 import os
 import re
-<<<<<<< HEAD
 import secrets
 import sqlite3
 import time
@@ -12,13 +11,6 @@ from functools import wraps
 from pathlib import Path
 from typing import Any, Optional, Dict, cast, Sequence
 from urllib.parse import quote
-=======
-import sqlite3
-import time
-from datetime import datetime
-from pathlib import Path
-from typing import Any, Optional, Dict, cast, Sequence
->>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
 
 import ollama
 import requests
@@ -31,15 +23,11 @@ from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.platypus import Paragraph, Preformatted, SimpleDocTemplate
 from werkzeug.datastructures import FileStorage
 from werkzeug.security import check_password_hash, generate_password_hash
-<<<<<<< HEAD
 from werkzeug.utils import secure_filename
-=======
->>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
 from xml.sax.saxutils import escape
 
 from database import get_db_connection, initialize_database
 
-<<<<<<< HEAD
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env", override=False)
 DB_PATH = BASE_DIR / "database" / "study.db"
@@ -92,37 +80,20 @@ try:
     AI_MAX_RETRIES = max(1, min(int(os.getenv("AI_MAX_RETRIES", "3")), 10))
 except (TypeError, ValueError):
     AI_MAX_RETRIES = 3
-=======
-load_dotenv()
-
-BASE_DIR = Path(__file__).resolve().parent
-DB_PATH = BASE_DIR / "database" / "study.db"
-OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434")
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2")
-SECRET_KEY = os.getenv("SECRET_KEY") or os.urandom(24).hex()
-AI_MAX_RETRIES = int(os.getenv("AI_MAX_RETRIES", "3"))
->>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger("study_assistant")
 
 app = Flask(__name__)
-<<<<<<< HEAD
 app.config["SECRET_KEY"] = configured_secret
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 app.config["SESSION_COOKIE_SECURE"] = is_production
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
-=======
-app.config["SECRET_KEY"] = SECRET_KEY
-app.config["SESSION_COOKIE_HTTPONLY"] = True
-app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
->>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
 
 initialize_database()
 
 
-<<<<<<< HEAD
 def generate_csrf_token() -> str:
     token = session.get("_csrf_token")
     if not token:
@@ -148,8 +119,6 @@ def enforce_csrf():
     return None
 
 
-=======
->>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
 def normalize_text(value: Any) -> str:
     if value is None:
         return ""
@@ -277,7 +246,6 @@ def clean_and_fix_json(json_str: str) -> str:
     return candidate
 
 
-<<<<<<< HEAD
 def is_cloud_provider() -> bool:
     return "ollama.com" in OLLAMA_URL.lower() or bool(OLLAMA_API_KEY)
 
@@ -580,90 +548,6 @@ def call_ollama(prompt: str, system_prompt: Optional[str] = None, retries: int =
             except Exception as fallback_exc:
                 raise RuntimeError(f"{exc} Fallback provider also failed: {fallback_exc}") from fallback_exc
         raise
-=======
-def ollama_health_check() -> bool:
-    try:
-        response = requests.get(f"{OLLAMA_URL}/api/tags", timeout=3)
-        return response.status_code == 200
-    except requests.RequestException as exc:
-        logger.warning("Ollama health check failed: %s", exc)
-        return False
-
-
-def call_ollama(prompt: str, system_prompt: Optional[str] = None, retries: int = AI_MAX_RETRIES) -> str:
-    if not ollama_health_check():
-        raise RuntimeError("Ollama service is unavailable")
-
-    for attempt in range(1, retries + 1):
-        try:
-            messages = [{"role": "user", "content": prompt}]
-            if system_prompt:
-                messages.insert(0, {"role": "system", "content": system_prompt})
-
-            response = ollama.chat(model=OLLAMA_MODEL, messages=messages, options={"num_predict": 2048})
-            # Response shape can vary depending on ollama client version: try several fallbacks
-            content = None
-            try:
-                # preferred object shape
-                content = getattr(response, "message", None)
-                if content is not None and hasattr(content, "content"):
-                    content = content.content
-            except Exception:
-                content = None
-
-            if not content and isinstance(response, dict):
-                # try common dict shapes
-                resp_dict = cast(Dict[str, Any], response)
-                if "message" in resp_dict and isinstance(resp_dict["message"], dict):
-                    content = cast(Dict[str, Any], resp_dict["message"]).get("content")
-                elif "choices" in resp_dict and isinstance(resp_dict["choices"], list) and resp_dict["choices"]:
-                    # e.g. {choices: [{message: {content: ...}}]}
-                    first = resp_dict["choices"][0]
-                    if isinstance(first, dict):
-                        # Safely handle possible shapes where "message" may be a dict or missing
-                        first_dict = cast(Dict[str, Any], first)
-                        msg = first_dict.get("message")
-                        if isinstance(msg, dict):
-                            content = cast(Dict[str, Any], msg).get("content")
-                        else:
-                            content = first_dict.get("content")
-                    else:
-                        content = None
-
-            if not content and isinstance(response, (list, tuple)) and response:
-                # try first element (cast to Sequence for typing)
-                resp_seq = cast(Sequence[Any], response)
-                first = resp_seq[0]
-                # if it's an object-like with .message.content
-                if hasattr(first, "message") and hasattr(first.message, "content"):
-                    content = first.message.content
-                elif isinstance(first, dict):
-                    first_dict = cast(Dict[str, Any], first)
-                    # prefer nested message content when present
-                    msg = first_dict.get("message")
-                    if isinstance(msg, dict):
-                        content = cast(Dict[str, Any], msg).get("content") or first_dict.get("content")
-                    else:
-                        content = first_dict.get("content")
-
-            # last resort: stringify response
-            if not content:
-                try:
-                    content = str(response)
-                except Exception:
-                    content = ""
-
-            content = (content or "").strip()
-            if content:
-                return content
-            raise RuntimeError("AI returned an empty response")
-        except Exception as exc:
-            logger.warning("Ollama request failed on attempt %s/%s: %s", attempt, retries, exc)
-            if attempt < retries:
-                time.sleep(2)
-
-    raise RuntimeError("Unable to reach the AI service after multiple attempts")
->>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
 
 
 def extract_text_from_file(file_storage: FileStorage) -> tuple[str, Optional[str]]:
@@ -724,12 +608,8 @@ def extract_text_from_file(file_storage: FileStorage) -> tuple[str, Optional[str
                 file_storage.stream.seek(0)
                 image = Image.open(file_storage.stream)
                 extracted_text = pytesseract.image_to_string(image).strip()
-<<<<<<< HEAD
             except Exception as exc:
                 logger.warning("OCR extraction unavailable: %s", exc)
-=======
-            except ImportError:
->>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
                 extracted_text = ""
             except Exception:
                 extracted_text = ""
@@ -818,19 +698,11 @@ def extract_quiz_payload(raw_content: str) -> Optional[list[dict[str, Any]]]:
 
 
 def login_required(view_func):
-<<<<<<< HEAD
     @wraps(view_func)
-=======
->>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
     def wrapped(*args, **kwargs):
         if "username" not in session:
             return redirect(url_for("login"))
         return view_func(*args, **kwargs)
-<<<<<<< HEAD
-=======
-
-    wrapped.__name__ = view_func.__name__
->>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
     return wrapped
 
 
@@ -969,13 +841,8 @@ def chat():
                 with get_db_connection() as conn:
                     history_question = question or f"[Uploaded file: {attachment_name}]"
                     conn.execute(
-<<<<<<< HEAD
                         "INSERT INTO chat_history (username, question, answer, attachment_name) VALUES (?, ?, ?, ?)",
                         (session["username"], history_question, answer, attachment_name),
-=======
-                        "INSERT INTO chat_history (username, question, answer) VALUES (?, ?, ?)",
-                        (session["username"], history_question, answer),
->>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
                     )
                     conn.commit()
             except Exception as exc:
@@ -1038,7 +905,6 @@ def download_note(note_id: int):
     buffer = io.BytesIO()
     pdf = SimpleDocTemplate(buffer)
     styles = getSampleStyleSheet()
-<<<<<<< HEAD
     story = [Paragraph(escape(note[0]), styles["Title"]), Preformatted(escape(note[1]), styles["Code"])]
     pdf.build(story)
     buffer.seek(0)
@@ -1048,16 +914,6 @@ def download_note(note_id: int):
 
 
 @app.route("/delete/<int:note_id>", methods=["POST"])
-=======
-    story = [Paragraph(escape(note[0]), styles["Title"]), Preformatted(note[1], styles["Code"])]
-    pdf.build(story)
-    buffer.seek(0)
-
-    return send_file(buffer, as_attachment=True, download_name=f"{note[0]}.pdf", mimetype="application/pdf")
-
-
-@app.route("/delete/<int:note_id>")
->>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
 @login_required
 def delete_note(note_id: int):
     with get_db_connection() as conn:
@@ -1114,15 +970,6 @@ def generate_quiz():
     except (TypeError, ValueError):
         count = 5
 
-<<<<<<< HEAD
-=======
-    if not ollama_health_check():
-        return render_template(
-            "quiz_error.html",
-            message="AI service is offline. Please ensure Ollama is running and the model is installed, then try again.",
-        )
-
->>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
     prompt = f"""Generate EXACTLY {count} multiple-choice questions.
 
 Topic: {topic}

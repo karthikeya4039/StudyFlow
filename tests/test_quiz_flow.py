@@ -29,10 +29,7 @@ class QuizFlowTests(unittest.TestCase):
     def setUp(self):
         self.app = app.test_client()
         self.app.testing = True
-<<<<<<< HEAD
         app.testing = True
-=======
->>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
 
     def test_store_generated_quiz_helper(self):
         from study_app import delete_generated_quiz, load_generated_quiz, store_generated_quiz

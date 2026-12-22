@@ -7,10 +7,7 @@
         <h3 class="serif-heading" style="font-size: 24px; margin-bottom: 24px;">Create <em>New Note</em></h3>
 
         <form action="/notes" method="POST">
-<<<<<<< HEAD
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-=======
->>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
             <div style="margin-bottom: 16px;">
                 <input type="text" name="title" class="form-input" placeholder="Note Title" required>
             </div>
@@ -51,7 +48,6 @@
                     Export
                 </a>
 
-<<<<<<< HEAD
                 <form action="{{ url_for('delete_note', note_id=note[0]) }}" method="POST" style="flex:1;"
                     onsubmit="return confirm('Delete this note forever?');">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
@@ -59,12 +55,6 @@
                         Delete
                     </button>
                 </form>
-=======
-                <a href="{{ url_for('delete_note', note_id=note[0]) }}" class="btn-secondary btn-delete" style="flex:1; padding:10px; font-size:10px; border-color:transparent; color:var(--error);"
-                    onclick="return confirm('Delete this note forever?');">
-                    Delete
-                </a>
->>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
             </div>
         </div>
         {% endfor %}
