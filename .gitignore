@@ -9,6 +9,9 @@ instance/
 .pytest_cache/
 .coverage
 htmlcov/
+<<<<<<< HEAD
 database/*.db
 files/uploads/
 *.upload
+=======
+>>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073

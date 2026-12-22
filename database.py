@@ -6,7 +6,10 @@ DB_PATH = BASE_DIR / "database" / "study.db"
 
 
 def get_db_connection() -> sqlite3.Connection:
+<<<<<<< HEAD
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+=======
+>>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
     connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
     return connection

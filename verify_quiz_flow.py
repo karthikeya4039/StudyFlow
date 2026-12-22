@@ -21,7 +21,10 @@ SAMPLE_AI_RESPONSE = json.dumps([
 ])
 
 print('Starting automated verification...')
+<<<<<<< HEAD
 app.testing = True
+=======
+>>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
 
 # Monkeypatch call_ollama inside study_app module
 import study_app as sa
@@ -34,7 +37,11 @@ try:
             sess['username'] = 'tester'
 
         # Generate quiz
+<<<<<<< HEAD
         resp = client.post('/generate_quiz', data={'topic':'Python','difficulty':'Easy','count':'3'}, follow_redirects=True)
+=======
+        resp = client.post('/generate_quiz', data={'topic':'Python','difficulty':'Easy','count':'3'})
+>>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
         print('generate_quiz status:', resp.status_code)
         html = resp.get_data(as_text=True)
         print('submit button found in HTML:', 'Submit Test' in html or '/submit_quiz' in html)

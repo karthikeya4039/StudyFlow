@@ -634,7 +634,10 @@
     <div class="sticky-input-wrapper">
         <div class="input-container">
             <form id="chat-form" action="{{ url_for('chat') }}" method="POST" enctype="multipart/form-data">
+<<<<<<< HEAD
                 <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+=======
+>>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
                 <input type="file" id="attachment-input" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg,.gif" hidden>
                 <div id="attachment-chip-wrapper" style="display:none;"></div>
                 <div id="upload-error" class="upload-hint" style="display:none;"></div>
@@ -660,7 +663,11 @@
                     </button>
                 </div>
             </form>
+<<<<<<< HEAD
             <div class="input-footer">Ask AI Tutor — powered by Google Gemini</div>
+=======
+            <div class="input-footer">Ask AI Tutor — powered by llama3.2</div>
+>>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
         </div>
     </div>
 
@@ -1014,7 +1021,10 @@
         try {
             const formData = new FormData();
             formData.append('question', question);
+<<<<<<< HEAD
             formData.append('csrf_token', {{ csrf_token|tojson }});
+=======
+>>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
             if (attachedFile) {
                 formData.append('attachment', attachedFile);
             }

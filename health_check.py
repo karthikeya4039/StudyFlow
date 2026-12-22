@@ -30,7 +30,10 @@ results = {
 }
 
 print('Starting automated health check...')
+<<<<<<< HEAD
 app.testing = True
+=======
+>>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
 
 # Monkeypatch AI call to deterministic sample
 import study_app as sa
@@ -49,7 +52,11 @@ try:
                 resp = client.get(r)
                 status = resp.status_code
                 content = resp.get_data(as_text=True) or ''
+<<<<<<< HEAD
                 error_markers = ('Traceback', 'TemplateNotFound', 'Internal Server Error')
+=======
+                error_markers = ('Traceback', 'Exception', 'Error', 'TemplateNotFound')
+>>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
                 contains_error = any(m in content for m in error_markers)
                 snippet = content[:800] if contains_error else ''
                 results['routes'].append({'route': r, 'status': status, 'error_in_content': contains_error, 'snippet': snippet})
@@ -150,7 +157,11 @@ try:
         results['targeted_tests'] = {'returncode': p1.returncode, 'output': p1.stdout, 'errors': p1.stderr}
 
         # Then fallback to full discovery (may be environment-dependent)
+<<<<<<< HEAD
         p2 = subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-v'], capture_output=True, text=True, timeout=120)
+=======
+        p2 = subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-v'], capture_output=True, text=True, timeout=120)
+>>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
         print('Discover tests exit code:', p2.returncode)
         print(p2.stdout)
         if p2.stderr:

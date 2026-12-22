@@ -244,8 +244,13 @@
                     <path class="draw-path" d="M483 259 L497 259 L490 252 Z" />
                 </svg>`,
                 facts: [
+<<<<<<< HEAD
                     { label: 'MODEL', value: 'Gemini 3.5 Flash-Lite' },
                     { label: 'LATENCY', value: 'Google Gemini API' },
+=======
+                    { label: 'MODEL', value: 'Llama 3.2 via Ollama' },
+                    { label: 'LATENCY', value: 'Local Inference' },
+>>>>>>> 96b8f9fc2a7d5aa65f736ef95f38af71a3826073
                     { label: 'HISTORY', value: 'Full Conversation Log' },
                 ]
             }
